@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css"></head>
+<body class="dark center">
+<h1>Winnie 💖, I know I'm ugly 😔</h1>
+<button id="hate">Yes 🥺</button>
+<button onclick="go('no2.html')">No 💔</button>
+<script src="script.js"></script>
+
+<style>
+#yes {
+  position: relative;
+  transition: transform 0.25s ease-out;
+  cursor: pointer;
+}
+
+.emoji {
+  position: absolute;
+  font-size: 26px;
+  animation: pop 0.9s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+</style>
+
+<audio id="runSound" src="https://assets.mixkit.co/sfx/preview/mixkit-game-click-1114.mp3"></audio>
+<audio id="bgMusic" src="https://assets.mixkit.co/music/preview/mixkit-love-is-in-the-air-131.mp3" loop></audio>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const runSound = document.getElementById("runSound");
+const bgMusic = document.getElementById("bgMusic");
+
+let speed = 200;
+let hoverCount = 0;
+let teasing = false;
+const emojis = ["❤️","💖","💘","💝","💕"];
+
+function playMusic() {
+  if (bgMusic.paused) {
+    bgMusic.volume = 0;
+    bgMusic.play();
+    let v = 0;
+    const fade = setInterval(() => {
+      v += 0.02;
+      bgMusic.volume = Math.min(v, 0.4);
+      if (v >= 0.4) clearInterval(fade);
+    }, 100);
+  }
+}
+
+function moveButton(e) {
+  playMusic();
+  hoverCount++;
+
+  if (hoverCount % 6 === 0) {
+    teasing = true;
+    yesBtn.style.transform = "translate(0px, 0px)";
+    setTimeout(() => teasing = false, 300);
+    return;
+  }
+
+  speed = Math.max(60, speed - 10);
+
+  const x = Math.random() * speed - speed/2;
+  const y = Math.random() * speed - speed/2;
+  yesBtn.style.transition = `transform ${speed/800}s ease-out`;
+  yesBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+  runSound.currentTime = 0;
+  runSound.play();
+
+  const emoji = document.createElement("div");
+  emoji.className = "emoji";
+  emoji.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+  emoji.style.left = (e.touches ? e.touches[0].pageX : e.pageX) + "px";
+  emoji.style.top = (e.touches ? e.touches[0].pageY : e.pageY) + "px";
+  document.body.appendChild(emoji);
+  setTimeout(() => emoji.remove(), 900);
+}
+
+yesBtn.addEventListener("mouseenter", moveButton);
+yesBtn.addEventListener("mousemove", moveButton);
+yesBtn.addEventListener("touchstart", moveButton);
+yesBtn.addEventListener("touchmove", moveButton);
+</script>
+
+
+<div class="audio-controls">
+  <button onclick="parent.frames.audioFrame.audioControls.togglePlay()">Play / Pause</button>
+  <button onclick="parent.frames.audioFrame.audioControls.toggleMute()">Mute</button>
+  <input type="range" min="0" max="1" step="0.01"
+    oninput="parent.frames.audioFrame.audioControls.setVolume(this.value)">
+</div>
+
+<iframe name="audioFrame" src="audio.html" allow="autoplay" style="display:none"></iframe>
+
+<div class="audio-controls">
+  <button onclick="parent.frames.audioFrame.audioControls.toggle()">⏯</button>
+  <button onclick="parent.frames.audioFrame.audioControls.mute()">🔇</button>
+  <button onclick="parent.frames.audioFrame.audioControls.next()">⏭</button>
+  <input class="heart" type="range" min="0" max="1" step="0.01"
+    oninput="parent.frames.audioFrame.audioControls.volume(this.value)">
+</div>
+
+<iframe name="audioFrame" src="audio.html" allow="autoplay" style="display:none"></iframe>
+</body>
+</html>

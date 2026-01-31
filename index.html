@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Winnie 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark center">
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<h1 id="type"></h1>
+<p class="sub">Will you be mine? 🌙✨</p>
+
+<div class="buttons">
+<button onclick="yes()">Girlfriend 💍</button>
+<button onclick="go('valentine.html')">Valentine 🌹</button>
+<button onclick="go('no1.html')">No 😢</button>
+</div>
+
+<div class="bear">🧸💗</div>
+<canvas id="confetti"></canvas>
+
+<script src="script.js"></script>
+
+<div class="audio-controls">
+  <button onclick="parent.frames.audioFrame.audioControls.togglePlay()">Play / Pause</button>
+  <button onclick="parent.frames.audioFrame.audioControls.toggleMute()">Mute</button>
+  <input type="range" min="0" max="1" step="0.01"
+    oninput="parent.frames.audioFrame.audioControls.setVolume(this.value)">
+</div>
+
+<iframe name="audioFrame" src="audio.html" allow="autoplay" style="display:none"></iframe>
+
+<div class="audio-controls">
+  <button onclick="parent.frames.audioFrame.audioControls.toggle()">⏯</button>
+  <button onclick="parent.frames.audioFrame.audioControls.mute()">🔇</button>
+  <button onclick="parent.frames.audioFrame.audioControls.next()">⏭</button>
+  <input class="heart" type="range" min="0" max="1" step="0.01"
+    oninput="parent.frames.audioFrame.audioControls.volume(this.value)">
+</div>
+
+<iframe name="audioFrame" src="audio.html" allow="autoplay" style="display:none"></iframe>
+
+<!-- ❤️ Background Music -->
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+<button id="heartPlay" aria-label="Play music">❤️</button>
+
+</body>
+</html>
